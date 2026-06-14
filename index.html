@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>avishi, open this :)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbf3ea;
+    --bg2:#f6e7dc;
+    --ink:#4a3b33;
+    --soft:#9a8579;
+    --peach:#f3a98e;
+    --blush:#e98aa0;
+    --rose:#d96b86;
+    --sage:#9bb89a;
+    --cream:#fffaf4;
+    --line:#ead8c9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:linear-gradient(160deg,var(--bg),var(--bg2));
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    overflow-x:hidden;min-height:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* floaty hearts */
+  .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .sky span{position:absolute;bottom:-40px;font-size:18px;opacity:.0;animation:float 14s linear infinite}
+  @keyframes float{
+    10%{opacity:.55}
+    90%{opacity:.2}
+    100%{transform:translateY(-110vh) rotate(40deg);opacity:0}
+  }
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.55}
+  .blob.a{width:42vw;height:42vw;left:-12vw;top:-10vw;background:#fbd0bf}
+  .blob.b{width:46vw;height:46vw;right:-14vw;bottom:-14vw;background:#f7c6d3}
+
+  .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 18px}
+  .card{
+    width:100%;max-width:500px;background:var(--cream);
+    border:1px solid var(--line);border-radius:30px;
+    padding:42px 34px 36px;
+    box-shadow:0 30px 70px -30px rgba(180,120,90,.45), 0 2px 0 #fff inset;
+  }
+  .top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:20px}
+  .top .dotty{width:8px;height:8px;border-radius:50%;background:var(--peach);box-shadow:0 0 0 4px rgba(243,169,142,.25)}
+
+  h1{font-family:'Fraunces',serif;font-weight:500;line-height:1.08;font-size:clamp(30px,6.5vw,42px);margin-bottom:14px;letter-spacing:-.5px}
+  h1 em{font-style:italic;color:var(--rose)}
+  .lead{color:var(--soft);font-size:16px;line-height:1.65;margin-bottom:10px;font-weight:400}
+  .lead b{color:var(--ink);font-weight:600}
+  .sig{font-family:'Fraunces',serif;font-style:italic;color:var(--rose);font-size:18px;margin-top:18px}
+
+  .stage{display:none;animation:pop .55s cubic-bezier(.2,.8,.2,1) both}
+  .stage.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+  .row{margin-top:20px}
+  label{display:block;font-size:13px;color:var(--ink);font-weight:700;margin-bottom:9px}
+  .field{
+    width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:14px 16px;color:var(--ink);font-family:inherit;font-size:15px;transition:.2s;outline:none;
+  }
+  .field::placeholder{color:#c9b6a8}
+  .field:focus{border-color:var(--peach);box-shadow:0 0 0 4px rgba(243,169,142,.18)}
+  textarea.field{resize:none;min-height:76px;line-height:1.5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--soft);
+    padding:10px 15px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.18s;
+  }
+  .chip:hover{border-color:var(--peach);color:var(--ink);transform:translateY(-1px)}
+  .chip.sel{background:linear-gradient(135deg,var(--peach),var(--blush));color:#fff;border-color:transparent}
+
+  .actions{margin-top:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:13px 24px;border-radius:999px;border:1.5px solid transparent;transition:.2s}
+  .btn-primary{background:linear-gradient(135deg,var(--peach),var(--blush));color:#fff;box-shadow:0 12px 26px -10px rgba(233,138,160,.7)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--soft)}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--peach)}
+
+  .progress{display:flex;gap:6px;margin-bottom:22px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+  .dot.live{background:var(--peach);width:20px;border-radius:999px}
+
+  .err{color:var(--rose);font-size:13px;margin-top:9px;min-height:15px;font-weight:600}
+  .hint{color:var(--soft);font-size:12.5px;margin-top:12px;font-weight:500;opacity:.85}
+
+  .seal{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(135deg,var(--peach),var(--blush));box-shadow:0 12px 26px -8px rgba(233,138,160,.7);animation:beat 1.8s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+  .center{text-align:center}
+  .footnote{margin-top:26px;font-size:12px;color:#cdbaac;font-weight:600;text-align:center}
+
+  /* handwritten personal touches */
+  .note{font-family:'Caveat',cursive;color:var(--rose);font-size:21px;line-height:1.25;
+    margin-top:16px;transform:rotate(-1.4deg);opacity:.92}
+  .note.tilt{transform:rotate(1.2deg)}
+  .stamp{font-family:'Caveat',cursive;font-size:18px;color:var(--peach);
+    display:inline-flex;align-items:center;gap:7px;border:1.5px dashed var(--line);
+    border-radius:14px;padding:5px 13px;transform:rotate(-1.5deg);margin-bottom:18px}
+  .signoff{font-family:'Caveat',cursive;font-size:23px;color:var(--rose);text-align:right;
+    margin-top:24px;border-top:1px dashed var(--line);padding-top:14px;transform:rotate(-.6deg)}
+</style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="sky" id="sky"></div>
+
+  <div class="wrap">
+    <div class="card">
+
+      <!-- STAGE 0 -->
+      <section class="stage on" id="s0">
+        <div class="stamp">✦ made by hand, for sinha ji only</div>
+        <div class="top"><span class="dotty"></span> avishi, this one's for you</div>
+        <h1>hi <em>avishi</em> :)</h1>
+        <p class="lead">okay so. we said coffee, right?</p>
+        <p class="lead">i didn't wanna just text "what time" like a normal person, so i sat down and made <b>this little thing just for you</b>. it's tiny. it's a bit silly. three soft questions, and then it's officially a date.</p>
+        <p class="note">yes avishi, you're worth making a whole website for.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="go(1)">okay, i'm curious</button>
+        </div>
+      </section>
+
+      <!-- STAGE 1 -->
+      <section class="stage" id="s1">
+        <div class="progress"><span class="dot live"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="top"><span class="dotty"></span> question one, for avishi</div>
+        <h1>okay sinha ji, what are we <em>sipping?</em></h1>
+        <p class="lead">just so i can pretend i planned the whole thing ahead. ☕</p>
+        <div class="row chips" id="coffee">
+          <button class="chip" type="button">coffee, obviously</button>
+          <button class="chip" type="button">a cozy chai</button>
+          <button class="chip" type="button">something iced & sweet</button>
+          <button class="chip" type="button">hot chocolate ftw</button>
+          <button class="chip" type="button">you pick, i trust you</button>
+        </div>
+        <div class="err" id="e1"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="go(0)">← back</button>
+          <button class="btn btn-primary" onclick="validateGo(1,2)">next →</button>
+        </div>
+      </section>
+
+      <!-- STAGE 2 -->
+      <section class="stage" id="s2">
+        <div class="progress"><span class="dot live"></span><span class="dot live"></span><span class="dot"></span></div>
+        <div class="top"><span class="dotty"></span> question two, for avishi</div>
+        <h1>be honest avishi — are you <em>smiling</em> rn?</h1>
+        <p class="lead">no pressure. i kinda am too, sinha ji.</p>
+        <div class="row chips" id="mood">
+          <button class="chip" type="button">maybe a little</button>
+          <button class="chip" type="button">okay yes, fine</button>
+          <button class="chip" type="button">grinning at my phone</button>
+          <button class="chip" type="button">this is so cute, stop</button>
+        </div>
+        <div class="err" id="e2"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="go(1)">← back</button>
+          <button class="btn btn-primary" onclick="validateGo(2,3)">next →</button>
+        </div>
+      </section>
+
+      <!-- STAGE 3 -->
+      <section class="stage" id="s3">
+        <div class="progress"><span class="dot live"></span><span class="dot live"></span><span class="dot live"></span></div>
+        <div class="top"><span class="dotty"></span> last one, promise avishi</div>
+        <h1>okay sinha ji, let's make it <em>real</em>.</h1>
+        <p class="lead">drop your number so i can sort out the when & where, pick a day that's comfy for you, and that's it — you & me, we're set. 🤍</p>
+
+        <div class="row">
+          <label for="num">avishi's number</label>
+          <input class="field" id="num" type="tel" name="avishi_number" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="so i can finally text you the plan" />
+        </div>
+        <div class="row">
+          <label for="when">when works for you?</label>
+          <div class="chips" id="when">
+            <button class="chip" type="button">this weekend</button>
+            <button class="chip" type="button">a weekday evening</button>
+            <button class="chip" type="button">whenever, i'm easy</button>
+          </div>
+        </div>
+        <div class="row">
+          <label for="note">anything you wanna say? (optional)</label>
+          <textarea class="field" id="note" placeholder="be as soft or as silly as you want"></textarea>
+        </div>
+        <div class="err" id="e3"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" onclick="go(2)">← back</button>
+          <button class="btn btn-primary" onclick="finish()">yes, let's do it 🤍</button>
+        </div>
+        <p class="note tilt">no one else gets this link, avishi. just you. ♡</p>
+        <p class="hint">this just sends your answers over to me — that's all. promise.</p>
+      </section>
+
+      <!-- STAGE 4 -->
+      <section class="stage center" id="s4">
+        <div class="seal">🤍</div>
+        <div class="top" style="justify-content:center"><span class="dotty"></span> all set, avishi</div>
+        <h1>yay, <em>it's a date</em>.</h1>
+        <p class="lead">opening whatsapp so you can send it over — just hit send and we're set. 🙂</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-primary" id="waBtn" href="#">tap to send on whatsapp 📲</a>
+        </div>
+        <p class="note" style="text-align:center;transform:rotate(-1deg)">thanks for saying yes the cute way, sinha ji.</p>
+        <p class="sig">see you over coffee, avishi.</p>
+        <p class="footnote">made by hand, just for avishi sinha</p>
+      </section>
+
+    </div>
+  </div>
+
+<script>
+  // === number the form delivers to (country code + number, no + or spaces) ===
+  const HOST_PHONE = "919872234497";
+
+  // gentle floating hearts
+  const sky=document.getElementById('sky');
+  const hearts=['🤍','🌸','✨','💛','☕'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');
+    s.textContent=hearts[i%hearts.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDelay=(Math.random()*14)+'s';
+    s.style.animationDuration=(11+Math.random()*8)+'s';
+    s.style.fontSize=(14+Math.random()*12)+'px';
+    sky.appendChild(s);
+  }
+
+  const stages=[...document.querySelectorAll('.stage')];
+  function go(i){
+    stages.forEach(s=>s.classList.remove('on'));
+    stages[i].classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function wireChips(id){
+    const g=document.getElementById(id);
+    g.addEventListener('click',e=>{
+      if(!e.target.classList.contains('chip'))return;
+      [...g.children].forEach(c=>c.classList.remove('sel'));
+      e.target.classList.add('sel');
+    });
+  }
+  ['coffee','mood','when'].forEach(wireChips);
+
+  function picked(id){const s=document.querySelector('#'+id+' .chip.sel');return s?s.textContent.trim():"";}
+
+  function validateGo(from,to){
+    const map={1:['coffee','e1','pick one, i wanna know 🙂'],
+               2:['mood','e2','c\'mon, pick one 🙂']};
+    const [grp,err,msg]=map[from];
+    if(!picked(grp)){document.getElementById(err).textContent=msg;return;}
+    document.getElementById(err).textContent="";
+    go(to);
+  }
+
+  function finish(){
+    const num=document.getElementById('num').value.replace(/\D/g,'');
+    const err=document.getElementById('e3');
+    if(num.length<10){err.textContent="hey, that doesn't look quite right — 10 digits? 🙂";return;}
+    err.textContent="";
+
+    const coffee=picked('coffee'), mood=picked('mood'), when=picked('when');
+    const note=document.getElementById('note').value.trim();
+
+    const msg =
+`🤍 avishi said yes 🤍
+
+📱 her number: ${num}
+☕ she wants: ${coffee||'—'}
+🙂 mood: ${mood||'—'}
+📅 free: ${when||'—'}
+💬 her note: ${note||'(kept it sweet & short)'}
+
+now go plan something nice :)`;
+
+    const url=`https://wa.me/${HOST_PHONE}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('waBtn').setAttribute('href',url); // backup tap-to-send
+    go(4);
+    // show the cute "it's a date" screen, then take her straight to whatsapp to send
+    setTimeout(()=>{ window.location.href=url; }, 1300);
+  }
+</script>
+</body>
+</html>
